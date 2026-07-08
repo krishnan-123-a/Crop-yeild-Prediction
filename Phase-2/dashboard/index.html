@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 AI-Powered Crop Yield Prediction</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">CropAI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Dashboard</a></li>
+                <li><a href="#predict" class="nav-link">Predict</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" title="Toggle navigation menu" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">AI-Powered Crop Yield Prediction</h1>
+            <p class="hero-subtitle">Smart farming with data-driven insights</p>
+            <p class="hero-description">Predict crop yields with precision using advanced machine learning and real-time agricultural data</p>
+            <button class="btn-hero" onclick="scrollToPredict()">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Prediction Section -->
+        <section class="predict-section" id="predict">
+            <div class="section-header-wrapper">
+                <h2 class="section-title">🌱 Predict Your Crop Yield</h2>
+                <p class="section-subtitle">Enter your farm details below to get an accurate yield prediction</p>
+            </div>
+
+            <!-- Backend Status -->
+            <div class="status-bar" id="backendStatus">
+                <span class="status-dot" id="statusIndicator"></span>
+                <span class="status-text" id="statusText">Checking API...</span>
+            </div>
+
+            <div class="form-wrapper">
+                <form id="predictionForm" class="prediction-form">
+                    <!-- Weather Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">🌤️ Weather Conditions</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="Rainfall_mm">Rainfall (mm)</label>
+                                <input type="number" id="Rainfall_mm" name="Rainfall_mm" 
+                                       placeholder="e.g., 1000" min="0" max="3000" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Temperature_C">Temperature (°C)</label>
+                                <input type="number" id="Temperature_C" name="Temperature_C" 
+                                       placeholder="e.g., 26" min="0" max="50" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Humidity">Humidity (%)</label>
+                                <input type="number" id="Humidity" name="Humidity" 
+                                       placeholder="e.g., 72" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Sunshine_hours">Sunshine Hours</label>
+                                <input type="number" id="Sunshine_hours" name="Sunshine_hours" 
+                                       placeholder="e.g., 7" min="0" max="24" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Pressure_KPa">Pressure (kPa)</label>
+                                <input type="number" id="Pressure_KPa" name="Pressure_KPa" 
+                                       placeholder="e.g., 101" min="95" max="105" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Wind_Speed_Kmh">Wind Speed (km/h)</label>
+                                <input type="number" id="Wind_Speed_Kmh" name="Wind_Speed_Kmh" 
+                                       placeholder="e.g., 18" min="0" max="50" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="GDD">Growing Degree Days</label>
+                                <input type="number" id="GDD" name="GDD" 
+                                       placeholder="e.g., 1800" min="0" max="3000" step="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soil Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">🌍 Soil Properties</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="Soil_pH">Soil pH</label>
+                                <input type="number" id="Soil_pH" name="Soil_pH" 
+                                       placeholder="e.g., 6.8" min="4" max="9" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Soil_Quality">Soil Quality Score</label>
+                                <input type="number" id="Soil_Quality" name="Soil_Quality" 
+                                       placeholder="e.g., 70" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Soil_Moisture">Soil Moisture (%)</label>
+                                <input type="number" id="Soil_Moisture" name="Soil_Moisture" 
+                                       placeholder="e.g., 50" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="OrganicCarbon">Organic Carbon (%)</label>
+                                <input type="number" id="OrganicCarbon" name="OrganicCarbon" 
+                                       placeholder="e.g., 1.4" min="0" max="5" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Nitrogen">Nitrogen (kg/ha)</label>
+                                <input type="number" id="Nitrogen" name="Nitrogen" 
+                                       placeholder="e.g., 90" min="0" max="500" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Phosphorus">Phosphorus (kg/ha)</label>
+                                <input type="number" id="Phosphorus" name="Phosphorus" 
+                                       placeholder="e.g., 60" min="0" max="300" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Potassium">Potassium (kg/ha)</label>
+                                <input type="number" id="Potassium" name="Potassium" 
+                                       placeholder="e.g., 65" min="0" max="300" step="0.1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Farm Management Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">🚜 Farm Management</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="Fertilizer_Amount_kg_per_hectare">Fertilizer (kg/ha)</label>
+                                <input type="number" id="Fertilizer_Amount_kg_per_hectare" 
+                                       name="Fertilizer_Amount_kg_per_hectare" 
+                                       placeholder="e.g., 200" min="0" max="500" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="Crop_Price">Crop Price (₹/kg)</label>
+                                <input type="number" id="Crop_Price" name="Crop_Price" 
+                                       placeholder="e.g., 2000" min="0" max="10000" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="farm_area">Farm Area</label>
+                                <input type="number" id="farm_area" name="farm_area" 
+                                       placeholder="e.g., 2.5" min="0" max="1000" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="farm_area_unit">Unit</label>
+                                <select id="farm_area_unit" name="farm_area_unit">
+                                    <option value="Hectare">Hectare</option>
+                                    <option value="Acre">Acre</option>
+                                    <option value="Sq_Meter">Sq. Meter</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Crop & Location Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">🌾 Crop & Location</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="crop_type">Crop Type</label>
+                                <select id="crop_type" name="crop_type">
+                                    <option value="">Select a crop</option>
+                                    <option value="Rice">Rice</option>
+                                    <option value="Wheat">Wheat</option>
+                                    <option value="Maize">Maize</option>
+                                    <option value="Potato">Potato</option>
+                                    <option value="Sugarcane">Sugarcane</option>
+                                    <option value="Cotton">Cotton</option>
+                                    <option value="Soybean">Soybean</option>
+                                    <option value="Pulses">Pulses</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="season">Season</label>
+                                <select id="season" name="season">
+                                    <option value="">Select season</option>
+                                    <option value="Kharif">Kharif</option>
+                                    <option value="Rabi">Rabi</option>
+                                    <option value="Summer">Summer</option>
+                                    <option value="Zaid">Zaid</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <select id="state" name="state">
+                                    <option value="">Select state</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Haryana">Haryana</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="district">District</label>
+                                <input type="text" id="district" name="district" 
+                                       placeholder="e.g., Coimbatore">
+                            </div>
+                            <div class="form-group">
+                                <label for="soil_type">Soil Type</label>
+                                <select id="soil_type" name="soil_type">
+                                    <option value="">Select soil type</option>
+                                    <option value="Alluvial">Alluvial</option>
+                                    <option value="Black">Black</option>
+                                    <option value="Red">Red</option>
+                                    <option value="Laterite">Laterite</option>
+                                    <option value="Sandy">Sandy</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="irrigation_type">Irrigation Type</label>
+                                <select id="irrigation_type" name="irrigation_type">
+                                    <option value="">Select irrigation</option>
+                                    <option value="Canal">Canal</option>
+                                    <option value="Well">Well</option>
+                                    <option value="Tube Well">Tube Well</option>
+                                    <option value="Drip">Drip</option>
+                                    <option value="Sprinkler">Sprinkler</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-icon">🎯</span>
+                            Predict Yield
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="sampleBtn">
+                            <span class="btn-icon">📋</span>
+                            Use Sample Data
+                        </button>
+                        <button type="reset" class="btn btn-outline" id="resetBtn">
+                            <span class="btn-icon">🔄</span>
+                            Reset
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Loading Overlay -->
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <p>Analyzing your farm data...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsContainer">
+            <div class="results-header">
+                <h2 id="resultsTitle">📈 Prediction Results</h2>
+                <button class="btn-close" onclick="document.getElementById('resultsContainer').style.display='none';">✕</button>
+            </div>
+
+            <!-- Main Prediction Card -->
+            <div class="prediction-card">
+                <div class="prediction-card-header">
+                    <h3>Your Predicted Yield</h3>
+                    <div class="quality-badge" id="qualityBadge">
+                        <span class="quality-icon">🌟</span>
+                        <span class="quality-text">Excellent</span>
+                    </div>
+                </div>
+                <div class="prediction-grid">
+                    <div class="prediction-item">
+                        <div class="prediction-label">Yield per Hectare</div>
+                        <div class="prediction-value" id="yieldPerHa">0 kg</div>
+                    </div>
+                    <div class="prediction-item">
+                        <div class="prediction-label">Yield in Tons</div>
+                        <div class="prediction-value" id="yieldTons">0 tons</div>
+                    </div>
+                    <div class="prediction-item">
+                        <div class="prediction-label">Yield in Quintals</div>
+                        <div class="prediction-value" id="yieldQuintals">0 q</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Production Card (if farm area provided) -->
+            <div class="total-production-card hidden" id="totalProductionCard">
+                <h3>📐 Total Production for Your Farm</h3>
+                <div class="farm-info">
+                    <span id="farmSizeInfo">Farm Size: </span>
+                </div>
+                <div class="production-grid">
+                    <div class="production-item">
+                        <div class="production-icon">📦</div>
+                        <div class="production-value" id="totalKg">0 kg</div>
+                        <div class="production-label">Total kg</div>
+                    </div>
+                    <div class="production-item">
+                        <div class="production-icon">⚖️</div>
+                        <div class="production-value" id="totalTons">0 tons</div>
+                        <div class="production-label">Total Tons</div>
+                    </div>
+                    <div class="production-item">
+                        <div class="production-icon">🌾</div>
+                        <div class="production-value" id="totalQuintals">0 q</div>
+                        <div class="production-label">Total Quintals</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Insights Card -->
+            <div class="insight-card" id="factorInsightsCard">
+                <h3>🧠 Prediction Factor Insights</h3>
+                <ul class="insight-list" id="factorInsightsList">
+                    <li>Run a prediction to see factor-level analysis.</li>
+                </ul>
+            </div>
+
+            <!-- Risk Alerts Card -->
+            <div class="risk-card" id="riskAlertsCard">
+                <h3>🚨 Farm Risk Alerts</h3>
+                <div class="risk-alerts" id="riskAlertsList">
+                    <span class="risk-pill low">No active alerts</span>
+                </div>
+            </div>
+
+            <!-- Economics Card -->
+            <div class="economics-card" id="economicsCard">
+                <h3>💰 Revenue & Profit Estimate</h3>
+                <div class="economics-grid">
+                    <div class="economics-item">
+                        <div class="economics-label">Estimated Revenue</div>
+                        <div class="economics-value" id="estimatedRevenue">₹0</div>
+                    </div>
+                    <div class="economics-item">
+                        <div class="economics-label">Estimated Cost</div>
+                        <div class="economics-value" id="estimatedCost">₹0</div>
+                    </div>
+                    <div class="economics-item">
+                        <div class="economics-label">Estimated Profit</div>
+                        <div class="economics-value" id="estimatedProfit">₹0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What-If Simulator -->
+            <div class="whatif-card" id="whatIfCard">
+                <h3>🧪 What-If Simulator</h3>
+                <div class="whatif-grid">
+                    <div class="whatif-control">
+                        <label for="whatifRainfall">Rainfall Change: <span id="whatifRainfallValue">0%</span></label>
+                        <input type="range" id="whatifRainfall" min="-30" max="30" step="1" value="0">
+                    </div>
+                    <div class="whatif-control">
+                        <label for="whatifTemp">Temperature Change: <span id="whatifTempValue">0°C</span></label>
+                        <input type="range" id="whatifTemp" min="-8" max="8" step="0.5" value="0">
+                    </div>
+                    <div class="whatif-control">
+                        <label for="whatifFertilizer">Fertilizer Change: <span id="whatifFertilizerValue">0%</span></label>
+                        <input type="range" id="whatifFertilizer" min="-30" max="30" step="1" value="0">
+                    </div>
+                    <div class="whatif-control">
+                        <label for="whatifPrice">Price Change: <span id="whatifPriceValue">0%</span></label>
+                        <input type="range" id="whatifPrice" min="-30" max="30" step="1" value="0">
+                    </div>
+                </div>
+                <div class="whatif-actions">
+                    <button type="button" class="btn btn-primary" id="simulateWhatIfBtn">Run Simulation</button>
+                    <button type="button" class="btn btn-outline" id="resetWhatIfBtn">Reset Sliders</button>
+                </div>
+                <div class="whatif-result" id="whatIfResult">Run simulation to compare baseline vs adjusted scenario.</div>
+            </div>
+
+            <!-- Scenario Comparison -->
+            <div class="scenario-card" id="scenarioCard">
+                <h3>🆚 Scenario Compare (A/B)</h3>
+                <div class="scenario-actions">
+                    <button type="button" class="btn btn-secondary" id="saveScenarioABtn">Save as Scenario A</button>
+                    <button type="button" class="btn btn-secondary" id="saveScenarioBBtn">Save as Scenario B</button>
+                    <button type="button" class="btn btn-primary" id="compareScenarioBtn">Compare A vs B</button>
+                </div>
+                <div class="scenario-table-wrap">
+                    <table class="scenario-table" id="scenarioTable">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Scenario A</th>
+                                <th>Scenario B</th>
+                                <th>Difference (B - A)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scenarioTableBody">
+                            <tr>
+                                <td colspan="4">Save scenarios and click compare.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Export Actions -->
+            <div class="export-card" id="exportCard">
+                <h3>📤 Export Results</h3>
+                <div class="export-actions">
+                    <button type="button" class="btn btn-outline" id="exportCsvBtn">Download CSV</button>
+                    <button type="button" class="btn btn-outline" id="exportPdfBtn">Export PDF</button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message hidden" id="errorMessage">
+                <span class="error-icon">⚠️</span>
+                <span id="errorText">An error occurred</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="section-header-wrapper">
+                <h2 class="section-title">About CropAI</h2>
+                <p class="section-subtitle">Your partner in smarter farming</p>
+            </div>
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">🤖</div>
+                    <h3>AI-Powered Predictions</h3>
+                    <p>Advanced machine learning models trained on 75,000+ crop datasets to provide accurate yield predictions.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">📊</div>
+                    <h3>Data-Driven Insights</h3>
+                    <p>Get detailed analysis of weather, soil, and management factors affecting your crop yield.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🌱</div>
+                    <h3>Sustainable Farming</h3>
+                    <p>Optimize your farming practices with evidence-based recommendations for better yields.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">📱</div>
+                    <h3>Easy to Use</h3>
+                    <p>Simple, intuitive interface designed for farmers and agricultural professionals.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 CropAI - Smart Yield Prediction System. Built for farmers, by technology.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js?v=3"></script>
+    <script src="chatbot.js?v=3"></script>
+    <script>
+        // Navigation scroll functionality
+        function scrollToPredict() {
+            document.getElementById('predict').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Nav link active state on scroll
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const navToggle = document.getElementById('navToggle');
+        navToggle.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Close nav on link click
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
